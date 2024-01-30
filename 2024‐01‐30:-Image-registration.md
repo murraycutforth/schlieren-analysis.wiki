@@ -1,0 +1,35 @@
+# Motivation
+
+To investigate the feasibility of applying image registration to schlieren images. I had two ideas for this:
+
+1. Register frames within a sequence to each other, showing the deformation between time steps. The determinant of the Jacobian of the deformation field could be used as a rough proxy for expansion (burning or ignition) of the hot kernel, possibly telling us something about the mechanism at work.
+
+2. Register final frames to each other, in order to remove random variations in shock position, which could enhance PCA (because it has no concept of spatial locality in images).
+
+# Methods
+
+I used the nonrigid registration methods from the simpleITK library. In particular, these results are generated using 3rd order b-spline with control points at an interval of 5 pixels. Registration features many other parameters to set, see the code for full details.
+
+Code can be found [here](https://github.com/murraycutforth/schlieren-analysis/tree/main/src/image_analysis)
+
+
+# Results - intra-sequence registration
+
+Run 39, featuring ignition:
+
+![run_schlieren_COARSE_sim_39_registration_results](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/564cbc50-81e9-47dd-9855-e530a94ebb64)
+
+zoomed image around the kernel:
+
+![run_schlieren_COARSE_sim_39_registration_results_zoomed](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/bc1abd7a-242f-4de2-b54a-7bef39cbd6d7)
+
+And run 26, with no ignition:
+
+![run_schlieren_COARSE_sim_26_registration_results](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/8657de3e-9af5-48aa-a648-65970c6e12e2)
+
+![run_schlieren_COARSE_sim_26_registration_results_zoomed](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/8909e355-72a3-47cc-96a9-aab06a52cf02)
+
+
+Quantitative tracking of log of absolute value of the determinant of jacobian around the kernel: (note that if this quantity is positive, the deformation field is increasing volume in that region, if negative then volume is being decreased)
+
+TODO
