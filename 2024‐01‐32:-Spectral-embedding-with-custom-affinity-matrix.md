@@ -7,7 +7,7 @@ I wanted to experiment with explicitly accounting for trajectories in the spectr
 
 Just using the default spectral embedding method, the affinity graph is a RBF kernel (I think):
 
-![se_Euclidean](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/c9c0bda9-d0a9-4d3f-b692-ad7ae3c9a19c)
+![se_RBF](https://github.com/murraycutforth/schlieren-analysis/assets/11088372/dd6d93e3-dc9e-40f1-9a66-bfb988862f7f)
 
 Enforcing adjacency of all initial frames, as well as adjacent frames within a single trajectory:
 
